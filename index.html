@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البوابة الرقمية الموحدة | المعهد الفني الصناعي بشبرا - الكلية التكنولوجية بالمطرية</title>
+    
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        slateDark: '#070b14',
+                        cardDark: '#0f172a',
+                        goldAccent: '#f59e0b',
+                        cyanAccent: '#06b6d4',
+                        emeraldAccent: '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #070b14;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Surfaces */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(245, 158, 11, 0.45);
+            box-shadow: 0 20px 40px -15px rgba(245, 158, 11, 0.16), 0 0 24px rgba(6, 182, 212, 0.12);
+        }
+
+        /* Animated Background Mesh */
+        .bg-grid-pattern {
+            background-image: 
+                radial-gradient(circle at 12% 18%, rgba(6, 182, 212, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 88% 28%, rgba(245, 158, 11, 0.11) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+        }
+
+        /* Marquee Ticker Animation */
+        @keyframes marqueeRTL {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .animate-ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marqueeRTL 32s linear infinite;
+        }
+        .ticker-wrapper:hover .animate-ticker {
+            animation-play-state: paused;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070b14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+
+        /* Glow Buttons */
+        .btn-gold-glow {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.35);
+            transition: all 0.3s ease;
+        }
+        .btn-gold-glow:hover {
+            box-shadow: 0 6px 28px rgba(245, 158, 11, 0.55);
+            transform: translateY(-2px);
+        }
+
+        .btn-cyan-glow {
+            background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+            box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-cyan-glow:hover {
+            box-shadow: 0 6px 28px rgba(6, 182, 212, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slateDark bg-grid-pattern min-h-screen flex flex-col pb-16 sm:pb-0 selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+    <div id="toast-container" class="fixed top-20 left-5 z-[110] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- ==================== TOP BREAKING NEWS TICKER ==================== -->
+    <div class="bg-gradient-to-l from-amber-600 via-amber-500 to-orange-500 text-slate-950 font-bold text-xs sm:text-sm py-2 px-3 shadow-lg relative z-40">
+        <div class="max-w-7xl mx-auto flex items-center gap-3 overflow-hidden">
+            <span class="bg-slate-950 text-amber-400 px-3 py-0.5 rounded-full text-xs font-extrabold shrink-0 flex items-center gap-1.5 shadow">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                تنويه هام
+            </span>
+            <div class="ticker-wrapper overflow-hidden flex-1">
+                <div class="animate-ticker font-bold">
+                    تنسيق العام الدراسي 2026/2027 • أهلاً بكم في المنصة الرقمية الموحدة للمعهد الفني الصناعي بشبرا والكلية التكنولوجية بالمطرية • فتح باب تحديث البيانات واستخراج الكارنيهات والإفادات الإلكترونية وسداد المصروفات أونلاين.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN STICKY HEADER ==================== -->
+    <header class="sticky top-0 z-30 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            
+            <!-- Brand / Official Crest -->
+            <div class="flex items-center gap-3.5 cursor-pointer" onclick="switchMainView('public')">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 via-cyan-500/20 to-emerald-500/20 border border-amber-500/40 flex items-center justify-center shadow-inner relative overflow-hidden shrink-0">
+                    <!-- Official Higher Education & Technical Institute Vector Emblem -->
+                    <svg class="w-8 h-8 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                        <circle cx="12" cy="9" r="1.5" fill="#06b6d4" stroke="none"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                            وزارة التعليم العالي والبحث العلمي
+                        </span>
+                    </div>
+                    <h1 class="text-base sm:text-xl font-black text-white tracking-tight mt-0.5">
+                        المعهد الفني الصناعي بشبرا
+                    </h1>
+                    <p class="text-xs text-slate-400 font-medium">
+                        الكلية التكنولوجية بالمطرية • البوابة الرقمية الموحدة
+                    </p>
+                </div>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <nav class="hidden md:flex items-center gap-2 bg-slate-900/70 p-1.5 rounded-2xl border border-white/10">
+                <button onclick="switchMainView('public')" id="nav-btn-public" class="main-nav-btn px-4 py-2 rounded-xl text-xs lg:text-sm font-extrabold bg-amber-500 text-slate-950 transition">
+                    <i class="fa-solid fa-house ml-1.5"></i>الرئيسية
+                </button>
+                <button onclick="switchMainView('student')" id="nav-btn-student" class="main-nav-btn px-4 py-2 rounded-xl text-xs lg:text-sm font-bold text-slate-300 hover:text-white transition">
+                    <i class="fa-solid fa-graduation-cap ml-1.5 text-cyan-400"></i>بوابة الطالب
+                </button>
+                <button onclick="switchMainView('admin')" id="nav-btn-admin" class="main-nav-btn px-4 py-2 rounded-xl text-xs lg:text-sm font-bold text-slate-300 hover:text-white transition">
+                    <i class="fa-solid fa-shield-halved ml-1.5 text-amber-400"></i>الدخول الإداري
+                </button>
+            </nav>
+
+            <!-- Logged-in Student Badge OR Quick Portal Action -->
+            <div class="flex items-center gap-2.5">
+                <!-- Student Logged-in Header Badge (Hidden until student logs in) -->
+                <div id="header-student-badge" class="hidden items-center gap-2.5 bg-slate-900/90 border border-cyan-500/35 px-3 py-1.5 rounded-2xl">
+                    <div class="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-user-graduate text-sm"></i>
+                    </div>
+                    <div class="hidden sm:block text-right">
+                        <span class="block text-[10px] text-cyan-400 font-bold">مرحباً بك</span>
+                        <span id="header-student-name" class="block text-xs font-extrabold text-white leading-tight">جورج فادي فايز سعد</span>
+                    </div>
+                    <button onclick="logoutStudent()" class="mr-1 px-2.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-xs font-bold transition" title="تسجيل الخروج">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden lg:inline mr-1">تسجيل الخروج</span>
+                    </button>
+                </div>
+
+                <!-- Default Action Button when no student is logged in -->
+                <button id="header-default-cta" onclick="switchMainView('student')" class="btn-cyan-glow text-slate-950 font-extrabold px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span>بوابة الخدمات الطلابية</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: MAIN PUBLIC LANDING PORTAL ('الرئيسية')                      -->
+    <!-- ===================================================================== -->
+    <main id="view-public" class="flex-1 fade-in">
+        
+        <!-- HERO SECTION -->
+        <section class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+            <div class="absolute top-12 right-1/4 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                <div class="lg:col-span-7 text-right space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-amber-400 text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-microchip text-cyan-400"></i>
+                        <span>منصة التحول الرقمي الذكي • العام الأكاديمي 2026 / 2027</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+                        بوابة الأخبار والخدمات الرقمية لمعاهد
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-l from-amber-400 via-amber-300 to-cyan-400 mt-2">
+                            الكلية التكنولوجية بالمطرية
+                        </span>
+                        <span class="block text-xl sm:text-2xl lg:text-3xl text-slate-200 mt-2 font-extrabold">
+                            المعهد الفني الصناعي بشبرا
+                        </span>
+                    </h2>
+
+                    <p class="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl font-tajawal">
+                        منصة موحدة ومتطورة لمتابعة المستجدات التعليمية، الاستعلام الفوري عن نتائج التشعيب والامتحانات، وتقديم كافة الخدمات الطلابية الإلكترونية (تحديث البيانات، الجداول، الشهادات، الدفع الإلكتروني، والمكتبة الرقمية) في مكان واحد.
+                    </p>
+
+                    <!-- Primary Hero Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                        <button onclick="switchMainView('student')" class="btn-gold-glow text-slate-950 font-black px-6 py-3.5 rounded-2xl text-sm sm:text-base flex items-center gap-2.5">
+                            <i class="fa-solid fa-graduation-cap text-lg"></i>
+                            <span>دخول بوابة الطالب (8 خدمات إلكترونية)</span>
+                        </button>
+                        <button onclick="openQuickResultModal('exams')" class="px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 text-white border border-white/15 font-extrabold text-sm sm:text-base flex items-center gap-2 transition">
+                            <i class="fa-solid fa-magnifying-glass text-cyan-400"></i>
+                            <span>الاستعلام الفوري عن النتائج</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Left Column: Live Platform Metrics Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden border border-cyan-500/25">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                            <div>
+                                <span class="text-xs text-cyan-400 font-bold">المنظومة الإلكترونية المتكاملة</span>
+                                <h3 class="text-lg font-extrabold text-white">المعهد الفني الصناعي بشبرا</h3>
+                            </div>
+                            <span class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+                                <i class="fa-solid fa-industry text-xl"></i>
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-slate-900/80 p-4 rounded-2xl border border-white/5">
+                                <div class="text-2xl sm:text-3xl font-black text-amber-400">8</div>
+                                <div class="text-xs text-slate-400 mt-1 font-semibold">خدمات طلابية رقمية</div>
+                            </div>
+                            <div class="bg-slate-900/80 p-4 rounded-2xl border border-white/5">
+                                <div class="text-2xl sm:text-3xl font-black text-cyan-400">6</div>
+                                <div class="text-xs text-slate-400 mt-1 font-semibold">معاهد تابعة للكلية</div>
+                            </div>
+                            <div class="bg-slate-900/80 p-4 rounded-2xl border border-white/5">
+                                <div class="text-2xl sm:text-3xl font-black text-emerald-400">100%</div>
+                                <div class="text-xs text-slate-400 mt-1 font-semibold">دفع واستعلام إلكتروني</div>
+                            </div>
+                            <div class="bg-slate-900/80 p-4 rounded-2xl border border-white/5">
+                                <div class="text-2xl sm:text-3xl font-black text-purple-400">24/7</div>
+                                <div class="text-xs text-slate-400 mt-1 font-semibold">دعم فني واستفسارات</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-l from-amber-500/15 to-cyan-500/15 p-4 rounded-2xl border border-amber-500/25 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs font-bold text-amber-300">دخول تجريبي سريع لبوابة الطالب</p>
+                                <p class="text-xs sm:text-sm font-extrabold text-white mt-0.5">الطالب: جورج فادي فايز سعد</p>
+                            </div>
+                            <button onclick="demoStudentInstantLogin()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shrink-0 transition">
+                                دخول مباشر
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3 MAIN GATEWAY CARDS (بوابة الإعلانات والخدمات الطلابية) ==================== -->
+        <section class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold tracking-wider uppercase text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full">
+                    الخدمات الرقمية الفورية
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mt-3">
+                    بوابة الإعلانات والخدمات الطلابية
+                </h2>
+                <div class="w-20 h-1 bg-gradient-to-l from-amber-400 to-cyan-400 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: إعلان نتيجة التشعيب -->
+                <div onclick="openQuickResultModal('specialization')" class="glass-card rounded-3xl p-7 cursor-pointer group flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -left-6 -top-6 w-24 h-24 bg-cyan-500/10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-500/30 flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-chart-column text-3xl text-cyan-400"></i>
+                        </div>
+                        <h3 class="text-xl font-black text-white group-hover:text-cyan-400 transition">
+                            إعلان نتيجة التشعيب
+                        </h3>
+                        <p class="text-slate-400 text-sm mt-3 leading-relaxed font-tajawal">
+                            اضغط هنا للاستعلام المباشر عن نتائج شعب التنسيق الداخلي والأقسام العلمية المستهدفة لطلاب المعهد الفني الصناعي بشبرا.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-cyan-400 font-bold text-sm">
+                        <span>فتح بوابة التشعيب</span>
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1.5 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Card 2: إعلان نتيجة الامتحانات -->
+                <div onclick="openQuickResultModal('exams')" class="glass-card rounded-3xl p-7 cursor-pointer group flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -left-6 -top-6 w-24 h-24 bg-amber-500/10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-500/30 flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-file-signature text-3xl text-amber-400"></i>
+                        </div>
+                        <h3 class="text-xl font-black text-white group-hover:text-amber-400 transition">
+                            إعلان نتيجة الامتحانات
+                        </h3>
+                        <p class="text-slate-400 text-sm mt-3 leading-relaxed font-tajawal">
+                            تابع نتائج الامتحانات الرسمية المعتمدة فور صدورها مع بيان تفصيلي بدرجات المواد الدراسية والتقدير العام والمجموع.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-amber-400 font-bold text-sm">
+                        <span>استعلام عن الدرجات</span>
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1.5 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Card 3: الخدمات الطلابية -->
+                <div onclick="switchMainView('student')" class="glass-card rounded-3xl p-7 cursor-pointer group flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -left-6 -top-6 w-24 h-24 bg-emerald-500/10 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-600/20 border border-emerald-500/30 flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-id-badge text-3xl text-emerald-400"></i>
+                        </div>
+                        <h3 class="text-xl font-black text-white group-hover:text-emerald-400 transition">
+                            الخدمات الطلابية
+                        </h3>
+                        <p class="text-slate-400 text-sm mt-3 leading-relaxed font-tajawal">
+                            بوابتك الرقمية الشاملة: تحديث البيانات الشخصية، الجداول الدراسية، إصدار الشهادات، الدفع الإلكتروني، الإفادات، والمكتبة الرقمية.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-emerald-400 font-bold text-sm">
+                        <span>الدخول لبوابة الطالب</span>
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1.5 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SIX AFFILIATED INSTITUTES NEWS ==================== -->
+        <section class="py-12 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
+                        المركز الإعلامي وشؤون الطلاب
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white mt-3">
+                        أحدث مستجدات وأخبار المعاهد الستة التابعة
+                    </h2>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterNews('all', this)" class="news-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition">
+                        الكل (6)
+                    </button>
+                    <button onclick="filterNews('شبرا', this)" class="news-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition">
+                        معاهد شبرا
+                    </button>
+                    <button onclick="filterNews('المطرية', this)" class="news-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition">
+                        معاهد المطرية
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic News Grid -->
+            <div id="institutes-news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: STUDENT LOGIN & STUDENT SERVICES DASHBOARD ('بوابة الطالب')    -->
+    <!-- ===================================================================== -->
+    <section id="view-student" class="hidden flex-1 fade-in">
+        
+        <!-- SUB-VIEW 2A: STUDENT LOGIN SCREEN -->
+        <div id="student-login-container" class="max-w-md mx-auto my-12 px-4">
+            <div class="glass-card rounded-3xl overflow-hidden border border-cyan-500/30 shadow-2xl">
+                <div class="h-2 bg-gradient-to-l from-cyan-400 via-amber-400 to-emerald-400"></div>
+                <div class="p-7 sm:p-9">
+                    <div class="text-center mb-7">
+                        <div class="w-16 h-16 rounded-2xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-400 flex items-center justify-center mx-auto mb-4">
+                            <i class="fa-solid fa-user-graduate text-3xl"></i>
+                        </div>
+                        <span class="text-[11px] font-bold px-3 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                            بوابتك الرقمية
+                        </span>
+                        <h2 class="text-2xl font-black text-white mt-2">تسجيل دخول الطالب</h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1 font-tajawal">
+                            المعهد الفني الصناعي بشبرا • الكلية التكنولوجية بالمطرية
+                        </p>
+                    </div>
+
+                    <form onsubmit="handleStudentLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الجلوس أو الرقم القومي *</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-id-card absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="student-login-id" required placeholder="مثال: 1001 أو 30508150102419"
+                                    class="w-full bg-slate-900/90 border border-white/10 focus:border-cyan-400 rounded-xl py-3 pr-10 pl-4 text-white text-sm outline-none transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1.5">كلمة المرور (أو آخر 4 أرقام من الرقم القومي)</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-key absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="password" id="student-login-pass" value="2419" required placeholder="أدخل كلمة المرور"
+                                    class="w-full bg-slate-900/90 border border-white/10 focus:border-cyan-400 rounded-xl py-3 pr-10 pl-4 text-white text-sm outline-none transition">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full btn-cyan-glow text-slate-950 font-black py-3.5 rounded-xl text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <span>الدخول لبوابة الخدمات الطلابية</span>
+                        </button>
+                    </form>
+
+                    <!-- 1-Click Demo Login Profiles -->
+                    <div class="mt-6 pt-5 border-t border-white/10 space-y-2.5">
+                        <p class="text-xs text-slate-400 text-center font-bold">دخول تجريبي سريع بضغطة واحدة:</p>
+                        <button type="button" onclick="demoStudentInstantLogin('1001')" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 text-xs font-extrabold transition flex items-center justify-between">
+                            <span><i class="fa-solid fa-star ml-1.5"></i>جورج فادي فايز سعد (تحاليل كيميائية)</span>
+                            <span class="bg-slate-950 px-2 py-0.5 rounded text-[11px]">1001</span>
+                        </button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="demoStudentInstantLogin('1002')" class="py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-[11px] font-bold transition">
+                                كريم أشرف (1002)
+                            </button>
+                            <button type="button" onclick="demoStudentInstantLogin('1003')" class="py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-[11px] font-bold transition">
+                                مريم سامح (1003)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUB-VIEW 2B: AUTHENTICATED STUDENT SERVICES DASHBOARD (Matching Screenshot Services) -->
+        <div id="student-dashboard-container" class="hidden">
+            
+            <!-- Top Student Hero Banner -->
+            <div class="relative bg-gradient-to-l from-cyan-950/80 via-slate-900 to-amber-950/40 border-b border-white/10 py-10 px-4 sm:px-6 lg:px-8 overflow-hidden">
+                <div class="max-w-7xl mx-auto relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-3">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-extrabold">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>بوابتك الرقمية</span>
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-white">خدمات الطلاب</h2>
+                        <div class="w-16 h-1 bg-amber-400 rounded-full"></div>
+                        <p class="text-slate-300 text-sm sm:text-base font-tajawal">
+                            كل ما تحتاج إليه من خدمات إلكترونية في مكان واحد
+                        </p>
+                    </div>
+
+                    <!-- Student Info Pill Card -->
+                    <div class="glass-panel p-5 rounded-3xl border border-cyan-500/30 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-xl">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-cyan-500 text-slate-950 font-black text-xl flex items-center justify-center shrink-0 shadow-lg">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs text-cyan-400 font-bold">مرحباً بك،</span>
+                                <h3 id="dash-stu-name" class="text-base sm:text-lg font-black text-white">جورج فادي فايز سعد</h3>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+                                <span id="dash-stu-year" class="px-2.5 py-0.5 rounded-lg bg-white/5 border border-white/10 font-bold">الفرقة الثانية</span>
+                                <span id="dash-stu-dept" class="px-2.5 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/25 font-bold">تخصص تحاليل كيميائية</span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/25 font-bold">رقم الجلوس: <strong id="dash-stu-id">1001</strong></span>
+                            </div>
+                        </div>
+                        <button onclick="logoutStudent()" class="sm:mr-2 px-4 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-xs font-extrabold transition shrink-0 flex items-center gap-1.5">
+                            <i class="fa-solid fa-power-off"></i>
+                            <span>تسجيل الخروج</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+                
+                <!-- Important Notice Alert Box (Matching Screenshot) -->
+                <div class="glass-panel rounded-2xl p-5 border-r-4 border-r-cyan-400 border border-cyan-500/25 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-circle-info text-lg"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm sm:text-base font-black text-white">
+                            للحصول على الخدمات الإلكترونية المقدمة خلال المنصة
+                        </h4>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed font-tajawal">
+                            يجب على الطالب إدخال بياناته الشخصية وتحديثها بطريقة صحيحة، والتأكد من مطابقتها للبيانات الرسمية المسجلة بالكلية.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section Title: خدماتنا - أهم الخدمات الطلابية -->
+                <div class="text-center space-y-2">
+                    <span class="text-xs font-extrabold text-cyan-400 tracking-wide">خدماتنا</span>
+                    <h3 class="text-2xl sm:text-3xl font-black text-white">أهم الخدمات الطلابية</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 font-tajawal">اختر الخدمة التي تريد الوصول إليها</p>
+                </div>
+
+                <!-- 2x4 Grid of 8 Glassmorphic Student Service Cards (Exact match to Screenshot) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    
+                    <!-- Service 1: تحديث البيانات الشخصية -->
+                    <div onclick="openStudentService('profile')" class="glass-card rounded-3xl p-6 cursor-pointer group flex flex-col justify-between text-center">
+                        <div>
+                            <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-address-card text-2xl"></i>
+                            </div>
+                            <h4 class="text-base sm:text-lg font-black text-white group-hover:text-amber-400 transition">تحديث البيانات الشخصية</h4>
+                            <p class="text-xs text-slate-400 mt-2 leading-relaxed font-tajawal">
+                                مراجعة بيانات الطالب ووسائل التواصل والرقم القومي
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-white/5 flex justify-center">
+                            <span class="w-9 h-9 rounded-full bg-cyan-500/15 group-hover:bg-amber-500 text-cyan-400 group-hover:text-slate-950 flex items-center justify-center transition">
+                                <i class="fa-solid fa-arrow-left text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Service 2: الجداول الدراسية -->
+                    <div onclick="openStudentService('schedule')" class="glass-card rounded-3xl p-6 cursor-pointer group flex flex-col justify-between text-center">
+                        <div>
+                            <div class="w-16 h-16 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-calendar-days text-2xl"></i>
+                            </div>
+                            <h4 class="text-base sm:text-lg font-black text-white group-hover:text-rose-400 transition">الجداول الدراسية</h4>
+                            <p class="text-xs text-slate-400 mt-2 leading-relaxed font-tajawal">
+                                عرض جدول المحاضرات والسكاشن العملية والاختبارات
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-white/5 flex justify-center">
+                            <span class="w-9 h-9 rounded-full bg-cyan-500/15 group-hover:bg-rose-500 text-cyan-400 group-hover:text-white flex items-center justify-center transition">
+                                <i class="fa-solid fa-arrow-left text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Service 3: النتائج الأكاديمية -->
+                    <div onclick="openStudentService('results')" class="glass-card rounded-3xl p-6 cursor-pointer group flex flex-col justify-between text-center">
+                        <div>
+                            <div class="w-16 h-16 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                            </div>
+                            <h4 class="text-base sm:text-lg font-black text-white group-hover:text-cyan-400 transition">النتائج الأكاديمية</h4>
+                            <p class="text-xs text-slate-400 mt-2 leading-relaxed font-tajawal">
+                                الاستعلام عن نتيجة التشعيب ونتائج الفصل الدراسي
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-white/5 flex justify-center">
+                            <span class="w-9 h-9 rounded-full bg-cyan-500/15 group-hover:bg-cyan-500 text-cyan-400 group-hover:text-slate-950 flex items-center justify-center transition">
+                                <i class="fa-solid fa-arrow-left text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Service 4: إصدار شهادات للطلاب -->
+                    <div onclick="openStudentService('certificates')" class="glass-card rounded-3xl p-6 cursor-pointer group flex flex-col justify-between text-center">
+                        <div>
+                            <div class="w-16 h-16 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-certificate text-2xl"></i>
+                            </div>
+                            <h4 class="text-base sm:text-lg font-black text-white group-hover:text-indigo-400 transition">إصدار شهادات للطلاب</h4>
+                            <p class="text-xs text-slate-400 mt-2 leading-relaxed font-tajawal">
+                                طلب الشهادات المؤقتة وبيان الدرجات وكارنيه المعهد
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-white/5 flex justify-center">
+                            <span class="w-9 h-9 rounded-full bg-cyan-500/15 group-hover:bg-indigo-500 text-cyan-400 group-hover:text-white flex items-center justify-center transition">
+                                <i class="fa-solid fa-arrow-left text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Service 5: خدمات الدفع الإلكتروني -->
+                    <div onclick="openStudentService('payment')" class="glass-card rounded-3xl p-6 cursor-pointer group flex flex-col justify-between text-center">
+                        <div>
+                            <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-credit-card text-2xl"></i>
+                            </div>
+                            <h4 class="text-base sm:text-lg font-black text-white group-hover:text-emerald-400 transition">خدمات الدفع الإلكتروني</h4>
+                            <p class="text-xs text-slate-400 mt-2 leading-relaxed font-tajawal">
+                                متابعة الرسوم والمدفوعات الدراسية والسداد عبر فوري/فيزا
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-white/5 flex justify-center">
+                            <span class="w-9 h-9 rounded-full bg-cyan-500/15 group-hover:bg-emerald-500 text-cyan-400 group-hover:text-slate-950 flex items-center justify-center transition">
+                                <i class="fa-solid fa-arrow-left text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Service 6: الخطابات والإفادات -->
+                    <div onclick="openStudentService('letters')" class="glass-card rounded-3xl p-6 cursor-pointer group flex flex-col justify-between text-center">
+                        <div>
+                            <div class="w-16 h-16 rounded-2xl bg-orange-500/15 border border-orange-500/30 text-orange-400 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-file-pen text-2xl"></i>
+                            </div>
+                            <h4 class="text-base sm:text-lg font-black text-white group-hover:text-orange-400 transition">الخطابات والإفادات</h4>
+                            <p class="text-xs text-slate-400 mt-2 leading-relaxed font-tajawal">
+                                تقديم طلب خطاب للتجنيد أو اشتراك المترو أو إفادة رسمية
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-white/5 flex justify-center">
+                            <span class="w-9 h-9 rounded-full bg-cyan-500/15 group-hover:bg-orange-500 text-cyan-400 group-hover:text-slate-950 flex items-center justify-center transition">
+                                <i class="fa-solid fa-arrow-left text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Service 7: المكتبة الرقمية -->
+                    <div onclick="openStudentService('library')" class="glass-card rounded-3xl p-6 cursor-pointer group flex flex-col justify-between text-center">
+                        <div>
+                            <div class="w-16 h-16 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-book-open-reader text-2xl"></i>
+                            </div>
+                            <h4 class="text-base sm:text-lg font-black text-white group-hover:text-purple-400 transition">المكتبة الرقمية</h4>
+                            <p class="text-xs text-slate-400 mt-2 leading-relaxed font-tajawal">
+                                الوصول إلى المحاضرات والمذكرات والمراجع العلمية PDF
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-white/5 flex justify-center">
+                            <span class="w-9 h-9 rounded-full bg-cyan-500/15 group-hover:bg-purple-500 text-cyan-400 group-hover:text-white flex items-center justify-center transition">
+                                <i class="fa-solid fa-arrow-left text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Service 8: الدعم الفني والاستفسارات -->
+                    <div onclick="openStudentService('support')" class="glass-card rounded-3xl p-6 cursor-pointer group flex flex-col justify-between text-center">
+                        <div>
+                            <div class="w-16 h-16 rounded-2xl bg-teal-500/15 border border-teal-500/30 text-teal-400 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-headset text-2xl"></i>
+                            </div>
+                            <h4 class="text-base sm:text-lg font-black text-white group-hover:text-teal-400 transition">الدعم الفني والاستفسارات</h4>
+                            <p class="text-xs text-slate-400 mt-2 leading-relaxed font-tajawal">
+                                التواصل المباشر مع فريق الدعم الفني وشؤون الطلاب
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-white/5 flex justify-center">
+                            <span class="w-9 h-9 rounded-full bg-cyan-500/15 group-hover:bg-teal-500 text-cyan-400 group-hover:text-slate-950 flex items-center justify-center transition">
+                                <i class="fa-solid fa-arrow-left text-xs"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Student's Live Submitted Requests Tracker -->
+                <div class="glass-panel rounded-3xl p-6 border border-white/10">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                            <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
+                            <span>سجل طلباتي الإلكترونية وحالة الاعتماد</span>
+                        </h4>
+                        <span class="text-xs text-slate-400">مرتبط مباشرة بلوحة تحكم الإدارة</span>
+                    </div>
+                    <div id="student-my-requests-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Help Banner (Matching Screenshot Bottom Card: هل تحتاج إلى مساعدة؟ تواصل معنا) -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center sm:text-right">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 mx-auto sm:mx-0">
+                            <i class="fa-solid fa-circle-question text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-black text-white">هل تحتاج إلى مساعدة؟</h4>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-0.5 font-tajawal">
+                                يمكنك التواصل مع إدارة البوابة للاستفسار عن الخدمات الإلكترونية أو حل أي مشكلة تقنية.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="openStudentService('support')" class="btn-gold-glow text-slate-950 font-black px-6 py-3 rounded-xl text-sm flex items-center gap-2 shrink-0">
+                        <span>تواصل معنا</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: ADMINISTRATIVE LOGIN & CONTROL PANEL ('الدخول الإداري')        -->
+    <!-- ===================================================================== -->
+    <section id="view-admin" class="hidden flex-1 py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full fade-in">
+        
+        <!-- SUB-VIEW 3A: ADMIN LOGIN -->
+        <div id="admin-login-box" class="max-w-md mx-auto my-8">
+            <div class="glass-card rounded-3xl overflow-hidden border border-amber-500/30 shadow-2xl">
+                <div class="h-2 bg-gradient-to-l from-amber-500 via-cyan-400 to-emerald-400"></div>
+                <div class="p-7 sm:p-9">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto mb-4">
+                            <i class="fa-solid fa-user-shield text-3xl"></i>
+                        </div>
+                        <h2 class="text-2xl font-black text-white">تسجيل الدخول الإداري</h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 font-tajawal">
+                            بوابة التحكم لشؤون الطلاب والامتحانات • المعهد الفني الصناعي بشبرا
+                        </p>
+                    </div>
+
+                    <form onsubmit="handleAdminLogin(event)" class="space-y-5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2">اسم المستخدم الإداري</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-user-tie absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="admin-username" required placeholder="أدخل اسم المستخدم (admin)"
+                                    class="w-full bg-slate-900/90 border border-white/10 focus:border-amber-400 rounded-xl py-3 pr-10 pl-4 text-white text-sm outline-none transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-2">كلمة المرور</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-lock absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="password" id="admin-password" required placeholder="أدخل كلمة المرور (1234)"
+                                    class="w-full bg-slate-900/90 border border-white/10 focus:border-amber-400 rounded-xl py-3 pr-10 pl-4 text-white text-sm outline-none transition">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full btn-gold-glow text-slate-950 font-black py-3.5 rounded-xl text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <span>دخول لوحة التحكم</span>
+                        </button>
+                    </form>
+
+                    <div class="mt-6 pt-5 border-t border-white/10 text-center">
+                        <button type="button" onclick="quickDemoAdminLogin()" class="w-full py-2.5 px-4 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-xs font-bold transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>دخول تلقائي كمسؤول شؤون الطلاب (admin / 1234)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUB-VIEW 3B: ADMIN DASHBOARD -->
+        <div id="admin-dashboard-box" class="hidden space-y-8">
+            <div class="glass-panel rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-amber-500/25">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center">
+                        <i class="fa-solid fa-gauge-high text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-xl sm:text-2xl font-black text-white">لوحة تحكم شؤون الطلاب والامتحانات</h2>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">متصل الآن</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-0.5">إدارة الطلاب والنتائج، اعتماد طلبات الشهادات والإفادات، ونشر أخبار المعاهد</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs font-bold transition">
+                        <i class="fa-solid fa-rotate-left ml-1"></i> ضبط افتراضي
+                    </button>
+                    <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-xs font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-power-off"></i>
+                        <span>تسجيل الخروج</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="flex flex-wrap gap-2 border-b border-white/10 pb-4">
+                <button onclick="switchAdminTab('students')" id="tab-btn-students" class="admin-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-500 text-slate-950 transition flex items-center gap-2">
+                    <i class="fa-solid fa-users-gear"></i>
+                    <span>إدارة الطلاب والنتائج والتشعيب</span>
+                </button>
+                <button onclick="switchAdminTab('requests')" id="tab-btn-requests" class="admin-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition flex items-center gap-2">
+                    <i class="fa-solid fa-inbox"></i>
+                    <span>طلبات الشهادات والإفادات والدفع</span>
+                    <span id="pending-requests-badge" class="bg-cyan-500 text-slate-950 px-2 py-0.5 rounded-full text-[11px] font-black">0</span>
+                </button>
+                <button onclick="switchAdminTab('news')" id="tab-btn-news" class="admin-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition flex items-center gap-2">
+                    <i class="fa-solid fa-newspaper"></i>
+                    <span>إدارة أخبار المعاهد</span>
+                </button>
+            </div>
+
+            <!-- ADMIN TAB 1: STUDENTS & GRADES -->
+            <div id="admin-tab-students" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6">
+                    <h3 class="text-lg font-black text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-user-plus text-amber-400"></i>
+                        <span>إضافة / تحديث طالب ونتيجة</span>
+                    </h3>
+                    <form onsubmit="saveStudentRecord(event)" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1">رقم الجلوس *</label>
+                                <input type="text" id="adm-stu-id" required placeholder="مثال: 1004" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1">الفرقة الدراسية</label>
+                                <select id="adm-stu-year" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                                    <option value="الفرقة الأولى">الفرقة الأولى</option>
+                                    <option value="الفرقة الثانية">الفرقة الثانية</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">اسم الطالب رباعي *</label>
+                            <input type="text" id="adm-stu-name" required placeholder="مثال: أحمد محمود السيد إبراهيم" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">التخصص / نتيجة التشعيب *</label>
+                            <select id="adm-stu-dept" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                                <option value="تخصص تحاليل كيميائية">تخصص تحاليل كيميائية</option>
+                                <option value="شعبة الميكانيكا والإنتاج">شعبة الميكانيكا والإنتاج</option>
+                                <option value="شعبة القوى الكهربائية">شعبة القوى الكهربائية</option>
+                                <option value="شعبة التبريد والتكييف">شعبة التبريد والتكييف</option>
+                                <option value="شعبة الإلكترونيات الصناعية">شعبة الإلكترونيات الصناعية</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1">النسبة المئوية (%)</label>
+                                <input type="number" step="0.1" min="0" max="100" id="adm-stu-percent" required placeholder="89.5" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1">التقدير العام</label>
+                                <select id="adm-stu-grade" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                                    <option value="امتياز">امتياز</option>
+                                    <option value="جيد جداً">جيد جداً</option>
+                                    <option value="جيد">جيد</option>
+                                    <option value="مقبول">مقبول</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full btn-gold-glow text-slate-950 font-black py-3 rounded-xl text-sm">
+                            <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ واعتماد النتيجة فوراً
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6 overflow-hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <h3 class="text-lg font-black text-white">
+                            <i class="fa-solid fa-list-check text-cyan-400 ml-2"></i>سجل الطلاب المعتمدين بالنظام
+                        </h3>
+                        <input type="text" onkeyup="renderAdminStudentsTable(this.value)" placeholder="بحث بالاسم أو رقم الجلوس..." class="bg-slate-900 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white outline-none focus:border-cyan-400">
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-xs sm:text-sm">
+                            <thead>
+                                <tr class="border-b border-white/10 text-slate-400">
+                                    <th class="py-3 px-2">رقم الجلوس</th>
+                                    <th class="py-3 px-2">اسم الطالب</th>
+                                    <th class="py-3 px-2">التخصص</th>
+                                    <th class="py-3 px-2">التقدير</th>
+                                    <th class="py-3 px-2">إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-students-table" class="divide-y divide-white/5"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN TAB 2: REQUESTS & PAYMENTS -->
+            <div id="admin-tab-requests" class="hidden glass-card rounded-3xl p-6">
+                <h3 class="text-lg font-black text-white mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-file-circle-check text-emerald-400"></i>
+                    <span>طلبات الشهادات والإفادات والمدفوعات الواردة من الطلاب</span>
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b border-white/10 text-slate-400">
+                                <th class="py-3 px-3">رقم الطلب</th>
+                                <th class="py-3 px-3">اسم الطالب</th>
+                                <th class="py-3 px-3">رقم الجلوس</th>
+                                <th class="py-3 px-3">نوع الخدمة</th>
+                                <th class="py-3 px-3">الحالة</th>
+                                <th class="py-3 px-3">الإجراء الإداري</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-requests-table" class="divide-y divide-white/5"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ADMIN TAB 3: NEWS MANAGEMENT -->
+            <div id="admin-tab-news" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6">
+                    <h3 class="text-lg font-black text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-bullhorn text-amber-400"></i>
+                        <span>نشر إعلان أو خبر جديد للمعاهد</span>
+                    </h3>
+                    <form onsubmit="publishNewAnnouncement(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">اسم المعهد التابع *</label>
+                            <select id="adm-news-institute" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                                <option value="المعهد الفني الصناعي بشبرا">المعهد الفني الصناعي بشبرا</option>
+                                <option value="المعهد الفني الصناعي بالمطرية">المعهد الفني الصناعي بالمطرية</option>
+                                <option value="المعهد الفني للمساحة والري">المعهد الفني للمساحة والري</option>
+                                <option value="المعهد الفني التجاري بشبرا">المعهد الفني التجاري بشبرا</option>
+                                <option value="المعهد الفني التجاري بالمطرية">المعهد الفني التجاري بالمطرية</option>
+                                <option value="المعهد الفني للسياحة والفنادق بالمطرية">المعهد الفني للسياحة والفنادق بالمطرية</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">تصنيف الإعلان</label>
+                            <input type="text" id="adm-news-tag" value="شؤون طلاب" required class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-400">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">نص الخبر أو الإعلان *</label>
+                            <textarea id="adm-news-body" rows="4" required placeholder="اكتب تفاصيل الإعلان ليظهر في الصفحة الرئيسية..." class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-400"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full btn-gold-glow text-slate-950 font-black py-3 rounded-xl text-sm">
+                            <i class="fa-solid fa-paper-plane ml-1"></i> نشر الخبر الآن
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6">
+                    <h3 class="text-lg font-black text-white mb-4">الأخبار المنشورة حالياً</h3>
+                    <div id="admin-news-list" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- UNIVERSAL INTERACTIVE MODAL (FOR ALL 8 STUDENT SERVICES & LOOKUPS)    -->
+    <!-- ===================================================================== -->
+    <div id="universal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="glass-panel border border-white/15 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl fade-in">
+            <button onclick="closeUniversalModal()" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-white/5 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="universal-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- ==================== PERSISTENT FLOATING QUICK-SWITCHER BAR ==================== -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 glass-panel border border-amber-500/30 px-2.5 py-2 rounded-2xl shadow-2xl flex items-center gap-1.5 sm:gap-2">
+        <button onclick="switchMainView('public')" id="float-btn-public" class="float-switch-btn px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-house"></i>
+            <span>الواجهة الرئيسية</span>
+        </button>
+        <button onclick="switchMainView('student')" id="float-btn-student" class="float-switch-btn px-3 sm:px-4 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-white/10 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-user-graduate text-cyan-400"></i>
+            <span>بوابة الطالب</span>
+        </button>
+        <button onclick="switchMainView('admin')" id="float-btn-admin" class="float-switch-btn px-3 sm:px-4 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-white/10 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved text-amber-400"></i>
+            <span>لوحة الإدارة</span>
+        </button>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-white/10 bg-slate-950/95 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="text-center space-y-2">
+                <h4 class="text-lg sm:text-xl font-black text-white">المعهد الفني الصناعي بشبرا • الكلية التكنولوجية بالمطرية</h4>
+                <p class="text-xs sm:text-sm text-cyan-400 font-bold">بوابة الخدمات الطلابية الإلكترونية</p>
+                <p class="text-xs text-slate-400 font-tajawal">معاً نحو تعليم تكنولوجي متميز • وزارة التعليم العالي والبحث العلمي</p>
+                <p class="text-[11px] text-slate-500 pt-2">© 2026 جميع الحقوق محفوظة - البوابة الموحدة للمعاهد التابعة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- COMPLETE JAVASCRIPT LOGIC & LIVE STATE                                -->
+    <!-- ===================================================================== -->
+    <script>
+        // ==================== DEFAULT SEED DATA ====================
+        const DEFAULT_STUDENTS = [
+            {
+                id: "1001",
+                nationalId: "30508150102419",
+                name: "جورج فادي فايز سعد",
+                year: "الفرقة الثانية",
+                department: "تخصص تحاليل كيميائية",
+                phone: "01224589630",
+                email: "george.fady@shubra-tech.edu.eg",
+                address: "شبرا مصر - القاهرة",
+                photoVerified: true,
+                percentage: 92.8,
+                grade: "امتياز",
+                tuitionPaid: false,
+                tuitionAmount: 1450,
+                subjects: [
+                    { name: "كيمياء تحليلية آلية متقدمة", score: "95 / 100", status: "ناجح" },
+                    { name: "مراقبة الجودة الصناعية والبيئية", score: "92 / 100", status: "ناجح" },
+                    { name: "تكنولوجيا البتروكيماويات", score: "90 / 100", status: "ناجح" },
+                    { name: "معامل التحليل الكيميائي التطبيقي", score: "94 / 100", status: "ناجح" }
+                ]
+            },
+            {
+                id: "1002",
+                nationalId: "30509200103312",
+                name: "كريم أشرف محمود حسن",
+                year: "الفرقة الأولى",
+                department: "شعبة الميكانيكا والإنتاج",
+                phone: "01009876543",
+                email: "karim.ashraf@shubra-tech.edu.eg",
+                address: "روض الفرج - القاهرة",
+                photoVerified: true,
+                percentage: 85.0,
+                grade: "جيد جداً",
+                tuitionPaid: true,
+                tuitionAmount: 1450,
+                subjects: [
+                    { name: "رسم هندسي وميكانيكي", score: "86 / 100", status: "ناجح" },
+                    { name: "هندسة الإنتاج والورش", score: "88 / 100", status: "ناجح" },
+                    { name: "ميكانيكا تطبيقية", score: "82 / 100", status: "ناجح" },
+                    { name: "علم المواد والمعادن", score: "84 / 100", status: "ناجح" }
+                ]
+            },
+            {
+                id: "1003",
+                nationalId: "30504110105588",
+                name: "مريم سامح إبراهيم علي",
+                year: "الفرقة الثانية",
+                department: "شعبة القوى الكهربائية",
+                phone: "01112233445",
+                email: "mariam.sameh@shubra-tech.edu.eg",
+                address: "المطرية - القاهرة",
+                photoVerified: true,
+                percentage: 94.5,
+                grade: "امتياز",
+                tuitionPaid: true,
+                tuitionAmount: 1450,
+                subjects: [
+                    { name: "آلات كهربائية ومحولات", score: "95 / 100", status: "ناجح" },
+                    { name: "تحكم منطقي مبرمج PLC", score: "96 / 100", status: "ناجح" },
+                    { name: "شبكات النقل والتوزيع", score: "93 / 100", status: "ناجح" },
+                    { name: "قياسات وأجهزة إلكترونية", score: "94 / 100", status: "ناجح" }
+                ]
+            }
+        ];
+
+        const DEFAULT_NEWS = [
+            {
+                id: 1,
+                institute: "المعهد الفني الصناعي بشبرا",
+                tag: "شؤون طلاب",
+                date: "منذ ساعة",
+                summary: "الآن نتيجة التشعيب الداخلي للطلاب الجدد المرشحين من مكتب التنسيق على الشعب المختلفة بالمعهد للعام الدراسي 2026/2027.",
+                details: "تعلن إدارة شؤون الطلاب بالمعهد الفني الصناعي بشبرا عن اعتماد نتيجة التشعيب الداخلي للطلاب الجدد بناءً على الرغبات والمجموع الاعتباري. يرجى الدخول لبوابة الطالب وتحديث البيانات الشخصية واستخراج الكارنيه الجامعي."
+            },
+            {
+                id: 2,
+                institute: "المعهد الفني الصناعي بالمطرية",
+                tag: "شؤون طلاب",
+                date: "اليوم",
+                summary: "إعلان الجداول الدراسية وتوزيع السكاشن العملية لطلاب الفرقة الأولى والثانية بجميع الشعب التكنولوجية.",
+                details: "تم رفع الجداول الدراسية المعتمدة للعام الجامعي 2026/2027 على بوابة الطالب الإلكترونية بالمعهد الفني الصناعي بالمطرية."
+            },
+            {
+                id: 3,
+                institute: "المعهد الفني للمساحة والري",
+                tag: "شؤون طلاب",
+                date: "أمس",
+                summary: "بدء التسجيل في التدريبات الميدانية للأجهزة المساحية الحديثة واستخراج خطابات التدريب عبر البوابة الرقمية.",
+                details: "تعلن إدارة المعهد الفني للمساحة والري بالمطرية عن فتح باب التقديم لخطابات التدريب الميداني المعتمدة من خلال خدمة الخطابات والإفادات."
+            },
+            {
+                id: 4,
+                institute: "المعهد الفني التجاري بشبرا",
+                tag: "شؤون طلاب",
+                date: "منذ يومين",
+                summary: "تفعيل خدمة السداد الإلكتروني للمصروفات الدراسية ورسوم الكارنيه عبر منافذ فوري والبطاقات البنكية.",
+                details: "يمكن لجميع طلاب المعهد الفني التجاري بشبرا سداد المصروفات الدراسية إلكترونياً من خلال بوابة خدمات الدفع الإلكتروني دون الحاجة للتوجه للخزينة."
+            },
+            {
+                id: 5,
+                institute: "المعهد الفني التجاري بالمطرية",
+                tag: "شؤون طلاب",
+                date: "منذ 3 أيام",
+                summary: "الآن نتيجة التشعيب الداخلي للطلاب الجدد المرشحين من مكتب التنسيق على الشعب المختلفة بالمعهد.",
+                details: "إعلان توزيع الطلاب على شعب المحاسبة، الإدارة، ونظم المعلومات بالمعهد الفني التجاري بالمطرية."
+            },
+            {
+                id: 6,
+                institute: "المعهد الفني للسياحة والفنادق بالمطرية",
+                tag: "شؤون طلاب",
+                date: "منذ 3 أيام",
+                summary: "تحديث المكتبة الرقمية وإتاحة جميع المقررات والمراجع العلمية بصيغة PDF مجاناً للطلاب المقيدين.",
+                details: "تم رفع أحدث المذكرات والمحاضرات التفاعلية لجميع الفرق الدراسية عبر المكتبة الرقمية بالبوابة."
+            }
+        ];
+
+        const DEFAULT_REQUESTS = [
+            {
+                ticketId: "REQ-9104",
+                studentName: "جورج فادي فايز سعد",
+                studentId: "1001",
+                serviceType: "إصدار كارنيه المعهد 2026/2027",
+                status: "تم الاعتماد"
+            },
+            {
+                ticketId: "REQ-9118",
+                studentName: "جورج فادي فايز سعد",
+                studentId: "1001",
+                serviceType: "إفادة اشتراك مترو الأنفاق",
+                status: "قيد المراجعة"
+            }
+        ];
+
+        const DIGITAL_LIBRARY_ITEMS = [
+            { title: "محاضرات الكيمياء التحليلية الآلية - د. طارق المنياوي", dept: "تحاليل كيميائية", size: "4.2 MB", pages: "86 صفحة" },
+            { title: "دليل تجارب معامل مراقبة الجودة والسلامة المهنية", dept: "تحاليل كيميائية", size: "6.8 MB", pages: "112 صفحة" },
+            { title: "أساسيات التحكم المنطقي المبرمج PLC وتطبيقاته الصناعية", dept: "قوى كهربائية", size: "5.5 MB", pages: "94 صفحة" },
+            { title: "الرسم الهندسي والتشغيل على ماكينات CNC", dept: "ميكانيكا وإنتاج", size: "8.1 MB", pages: "140 صفحة" },
+            { title: "الرياضيات التطبيقية والفيزياء الهندسية للفرقة الأولى", dept: "مقررات عامة", size: "3.9 MB", pages: "78 صفحة" }
+        ];
+
+        // ==================== APPLICATION STATE ====================
+        let studentsData = JSON.parse(localStorage.getItem('shubra_v2_students')) || DEFAULT_STUDENTS;
+        let newsData = JSON.parse(localStorage.getItem('shubra_v2_news')) || DEFAULT_NEWS;
+        let requestsData = JSON.parse(localStorage.getItem('shubra_v2_requests')) || DEFAULT_REQUESTS;
+        let loggedInStudentId = sessionStorage.getItem('shubra_v2_student_id') || null;
+        let isAdminLoggedIn = sessionStorage.getItem('shubra_v2_admin_auth') === 'true';
+        let currentNewsFilter = 'all';
+
+        function syncStorage() {
+            localStorage.setItem('shubra_v2_students', JSON.stringify(studentsData));
+            localStorage.setItem('shubra_v2_news', JSON.stringify(newsData));
+            localStorage.setItem('shubra_v2_requests', JSON.stringify(requestsData));
+        }
+
+        function getActiveStudent() {
+            if (!loggedInStudentId) return null;
+            return studentsData.find(s => s.id === loggedInStudentId) || null;
+        }
+
+        // ==================== TOAST NOTIFICATIONS ====================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'border-emerald-500/45 bg-slate-900/95 text-emerald-300',
+                error: 'border-rose-500/45 bg-slate-900/95 text-rose-300',
+                info: 'border-amber-500/45 bg-slate-900/95 text-amber-300'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                info: 'fa-bell text-amber-400'
+            };
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-2xl backdrop-blur-md text-xs sm:text-sm font-bold fade-in ${styles[type]}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-8px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // ==================== MAIN VIEW SWITCHING ====================
+        function switchMainView(viewName) {
+            ['public', 'student', 'admin'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+            // Update Top Nav & Floating Bar Active States
+            document.querySelectorAll('.main-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-slate-950', 'font-extrabold');
+                btn.classList.add('text-slate-300', 'font-bold');
+            });
+            const activeTopBtn = document.getElementById(`nav-btn-${viewName}`);
+            if (activeTopBtn) {
+                activeTopBtn.classList.remove('text-slate-300', 'font-bold');
+                activeTopBtn.classList.add('bg-amber-500', 'text-slate-950', 'font-extrabold');
+            }
+
+            document.querySelectorAll('.float-switch-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-slate-950', 'font-extrabold');
+                btn.classList.add('text-slate-200', 'font-bold');
+            });
+            const activeFloatBtn = document.getElementById(`float-btn-${viewName}`);
+            if (activeFloatBtn) {
+                activeFloatBtn.classList.remove('text-slate-200', 'font-bold');
+                activeFloatBtn.classList.add('bg-amber-500', 'text-slate-950', 'font-extrabold');
+            }
+
+            if (viewName === 'public') renderNewsGrid();
+            if (viewName === 'student') updateStudentPortalUI();
+            if (viewName === 'admin') updateAdminPortalUI();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== NEWS RENDERING & FILTERING ====================
+        function filterNews(filterKey, btnEl) {
+            currentNewsFilter = filterKey;
+            document.querySelectorAll('.news-filter-btn').forEach(b => {
+                b.classList.remove('bg-amber-500', 'text-slate-950', 'font-extrabold');
+                b.classList.add('bg-white/5', 'text-slate-300', 'font-bold');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('bg-white/5', 'text-slate-300', 'font-bold');
+                btnEl.classList.add('bg-amber-500', 'text-slate-950', 'font-extrabold');
+            }
+            renderNewsGrid();
+        }
+
+        function renderNewsGrid() {
+            const grid = document.getElementById('institutes-news-grid');
+            const filtered = currentNewsFilter === 'all'
+                ? newsData
+                : newsData.filter(n => n.institute.includes(currentNewsFilter));
+
+            grid.innerHTML = filtered.map(item => `
+                <article onclick="openNewsModal(${item.id})" class="glass-card rounded-3xl p-6 cursor-pointer flex flex-col justify-between border-t-2 border-t-cyan-500/60">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-xs font-bold">
+                                ${item.tag}
+                            </span>
+                            <span class="text-xs text-slate-400 font-medium">
+                                <i class="fa-regular fa-clock ml-1"></i>${item.date}
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-black text-white mb-2.5 leading-snug">
+                            ${item.institute}
+                        </h3>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed font-tajawal">
+                            ${item.summary}
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-[11px] text-amber-400 font-bold">الكلية التكنولوجية بالمطرية</span>
+                        <span class="text-xs font-extrabold text-white hover:text-amber-400 flex items-center gap-1.5">
+                            <span>التفاصيل</span>
+                            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openNewsModal(id) {
+            const item = newsData.find(n => n.id === id);
+            if (!item) return;
+            openUniversalModal(`
+                <div class="space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-bold">
+                        <span>${item.tag}</span> • <span>${item.date}</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white">${item.institute}</h3>
+                    <div class="p-4 rounded-2xl bg-slate-900/90 border border-white/10 text-slate-200 text-sm leading-relaxed font-tajawal">
+                        ${item.details || item.summary}
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button onclick="closeUniversalModal(); switchMainView('student');" class="px-4 py-2.5 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-bold">
+                            الانتقال لبوابة الطالب
+                        </button>
+                        <button onclick="closeUniversalModal()" class="btn-gold-glow text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs">
+                            إغلاق
+                        </button>
+                    </div>
+                </div>
+            `);
+        }
+
+        // ==================== QUICK PUBLIC RESULT MODAL ====================
+        function openQuickResultModal(mode) {
+            const title = mode === 'specialization' ? 'الاستعلام الفوري عن نتيجة التشعيب الداخلي' : 'الاستعلام الفوري عن نتيجة الامتحانات';
+            openUniversalModal(`
+                <div class="space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                            <i class="fa-solid ${mode === 'specialization' ? 'fa-chart-column' : 'fa-file-signature'} text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-black text-white">${title}</h3>
+                            <p class="text-xs text-slate-400">المعهد الفني الصناعي بشبرا • العام الدراسي 2026/2027</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <input type="text" id="quick-lookup-input" value="1001" placeholder="أدخل رقم الجلوس (1001 - 1002 - 1003)"
+                            class="flex-1 bg-slate-900 border border-white/15 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                        <button onclick="runQuickLookup('${mode}')" class="btn-gold-glow text-slate-950 font-black px-5 py-3 rounded-xl text-sm">
+                            استعلام
+                        </button>
+                    </div>
+                    <div id="quick-lookup-output"></div>
+                </div>
+            `);
+            runQuickLookup(mode);
+        }
+
+        function runQuickLookup(mode) {
+            const val = document.getElementById('quick-lookup-input').value.trim();
+            const out = document.getElementById('quick-lookup-output');
+            const stu = studentsData.find(s => s.id === val || s.nationalId === val);
+
+            if (!stu) {
+                out.innerHTML = `<div class="p-4 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold text-center">لم يتم العثور على طالب بهذا الرقم. جرب 1001 أو 1002 أو 1003</div>`;
+                return;
+            }
+
+            if (mode === 'specialization') {
+                out.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-slate-900 border border-cyan-500/35 space-y-3 fade-in">
+                        <div class="flex justify-between items-center border-b border-white/10 pb-3">
+                            <div>
+                                <span class="text-xs text-slate-400">اسم الطالب</span>
+                                <h4 class="text-base font-black text-white">${stu.name}</h4>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">${stu.year}</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-amber-500/15 border border-amber-500/30 text-center">
+                            <span class="text-xs text-amber-300 block">نتيجة التشعيب الداخلي المعتمدة</span>
+                            <strong class="text-lg font-black text-amber-400 mt-1 block">${stu.department}</strong>
+                        </div>
+                        <button onclick="closeUniversalModal(); demoStudentInstantLogin('${stu.id}');" class="w-full py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 text-xs font-extrabold transition">
+                            الدخول لبوابة الطالب الكاملة لهذا الحساب ←
+                        </button>
+                    </div>
+                `;
+            } else {
+                out.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-slate-900 border border-amber-500/35 space-y-3 fade-in">
+                        <div class="flex justify-between items-center border-b border-white/10 pb-3">
+                            <div>
+                                <h4 class="text-base font-black text-white">${stu.name}</h4>
+                                <span class="text-xs text-cyan-400">${stu.department}</span>
+                            </div>
+                            <div class="text-left">
+                                <span class="text-lg font-black text-emerald-400 block">${stu.percentage}%</span>
+                                <span class="text-xs font-bold text-amber-400">التقدير: ${stu.grade}</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            ${(stu.subjects || []).map(sub => `
+                                <div class="flex justify-between items-center bg-white/5 px-3 py-2 rounded-lg text-xs">
+                                    <span class="text-slate-200">${sub.name}</span>
+                                    <span class="font-bold text-amber-400">${sub.score}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // ==================== STUDENT AUTHENTICATION & PORTAL UI ====================
+        function handleStudentLogin(e) {
+            e.preventDefault();
+            const inputId = document.getElementById('student-login-id').value.trim();
+            const found = studentsData.find(s => s.id === inputId || s.nationalId === inputId);
+
+            if (!found) {
+                showToast('رقم الجلوس أو الرقم القومي غير مسجل! جرب 1001', 'error');
+                return;
+            }
+
+            loggedInStudentId = found.id;
+            sessionStorage.setItem('shubra_v2_student_id', found.id);
+            updateStudentPortalUI();
+            showToast(`مرحباً بك، ${found.name}`);
+        }
+
+        function demoStudentInstantLogin(studentId = '1001') {
+            loggedInStudentId = studentId;
+            sessionStorage.setItem('shubra_v2_student_id', studentId);
+            switchMainView('student');
+            const stu = getActiveStudent();
+            if (stu) showToast(`تم تسجيل الدخول بحساب الطالب: ${stu.name}`);
+        }
+
+        function logoutStudent() {
+            loggedInStudentId = null;
+            sessionStorage.removeItem('shubra_v2_student_id');
+            updateStudentPortalUI();
+            showToast('تم تسجيل الخروج من بوابة الطالب', 'info');
+        }
+
+        function updateStudentPortalUI() {
+            const stu = getActiveStudent();
+            const loginBox = document.getElementById('student-login-container');
+            const dashBox = document.getElementById('student-dashboard-container');
+            const headerBadge = document.getElementById('header-student-badge');
+            const headerDefaultCta = document.getElementById('header-default-cta');
+
+            if (stu) {
+                loginBox.classList.add('hidden');
+                dashBox.classList.remove('hidden');
+
+                // Update Header Welcome Badge
+                headerBadge.classList.remove('hidden');
+                headerBadge.classList.add('flex');
+                headerDefaultCta.classList.add('hidden');
+                document.getElementById('header-student-name').textContent = stu.name;
+
+                // Update Dashboard Hero Info
+                document.getElementById('dash-stu-name').textContent = stu.name;
+                document.getElementById('dash-stu-year').textContent = stu.year;
+                document.getElementById('dash-stu-dept').textContent = stu.department;
+                document.getElementById('dash-stu-id').textContent = stu.id;
+
+                renderStudentRequestsTracker(stu.id);
+            } else {
+                loginBox.classList.remove('hidden');
+                dashBox.classList.add('hidden');
+                headerBadge.classList.add('hidden');
+                headerBadge.classList.remove('flex');
+                headerDefaultCta.classList.remove('hidden');
+            }
+        }
+
+        function renderStudentRequestsTracker(studentId) {
+            const container = document.getElementById('student-my-requests-list');
+            const myReqs = requestsData.filter(r => r.studentId === studentId);
+
+            if (myReqs.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 col-span-full">لا توجد طلبات مقدمة حالياً. يمكنك طلب شهادة أو إفادة من البطاقات أعلاه.</p>`;
+                return;
+            }
+
+            container.innerHTML = myReqs.map(r => {
+                const badge = r.status === 'تم الاعتماد'
+                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                    : r.status === 'مرفوض'
+                        ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
+                        : 'bg-amber-500/20 text-amber-300 border-amber-500/30';
+                return `
+                    <div class="p-4 rounded-2xl bg-slate-900/90 border border-white/10 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-bold text-cyan-400">${r.ticketId}</span>
+                            <h5 class="text-xs sm:text-sm font-extrabold text-white mt-0.5">${r.serviceType}</h5>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${badge} shrink-0">${r.status}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== ALL 8 STUDENT SERVICES INTERACTIVE MODALS ====================
+        function openStudentService(serviceKey) {
+            const stu = getActiveStudent();
+            if (!stu) return;
+
+            // 1. تحديث البيانات الشخصية
+            if (serviceKey === 'profile') {
+                openUniversalModal(`
+                    <div class="space-y-5">
+                        <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                                <i class="fa-solid fa-address-card text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-black text-white">تحديث البيانات الشخصية</h3>
+                                <p class="text-xs text-slate-400">تأكد من مطابقة البيانات للبطاقة الشخصية المسجلة بالمعهد</p>
+                            </div>
+                        </div>
+
+                        <form onsubmit="saveStudentProfileUpdate(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 mb-1">الاسم بالكامل (معتمد من شؤون الطلاب)</label>
+                                    <input type="text" value="${stu.name}" disabled class="w-full bg-slate-950/70 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-slate-400">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-300 mb-1">الرقم القومي (14 رقم) *</label>
+                                    <input type="text" id="prof-nid" value="${stu.nationalId || '30508150102419'}" required class="w-full bg-slate-900 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-300 mb-1">رقم الهاتف المحمول *</label>
+                                    <input type="tel" id="prof-phone" value="${stu.phone || '01224589630'}" required class="w-full bg-slate-900 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-300 mb-1">البريد الإلكتروني الجامعي / الشخصي *</label>
+                                    <input type="email" id="prof-email" value="${stu.email || ''}" required class="w-full bg-slate-900 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1">محل الإقامة بالتفصيل *</label>
+                                <input type="text" id="prof-address" value="${stu.address || 'شبرا مصر - القاهرة'}" required class="w-full bg-slate-900 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between">
+                                <span class="text-xs font-bold text-emerald-300"><i class="fa-solid fa-camera ml-1.5"></i>حالة الصورة الشخصية للكارنيه</span>
+                                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300">معتمدة ومطابقة</span>
+                            </div>
+
+                            <button type="submit" class="w-full btn-gold-glow text-slate-950 font-black py-3 rounded-xl text-sm">
+                                <i class="fa-solid fa-check-double ml-1"></i> حفظ وتحديث البيانات الشخصية
+                            </button>
+                        </form>
+                    </div>
+                `);
+            }
+
+            // 2. الجداول الدراسية
+            else if (serviceKey === 'schedule') {
+                openUniversalModal(`
+                    <div class="space-y-5">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-calendar-days text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-black text-white">الجدول الدراسي الأسبوعي</h3>
+                                    <p class="text-xs text-cyan-400 font-bold">${stu.year} • ${stu.department}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right text-xs sm:text-sm border-collapse">
+                                <thead>
+                                    <tr class="bg-white/5 text-amber-400 border-b border-white/10">
+                                        <th class="p-3">اليوم</th>
+                                        <th class="p-3">الفترة الأولى (9:00 - 11:00)</th>
+                                        <th class="p-3">الفترة الثانية (11:30 - 1:30)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-white/10 text-slate-200">
+                                    <tr>
+                                        <td class="p-3 font-black text-cyan-300">الأحد</td>
+                                        <td class="p-3">محاضرة: كيمياء تحليلية آلية (مدرج 2)</td>
+                                        <td class="p-3">سكشن عملي: معمل التحليل الكيميائي (1)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-black text-cyan-300">الإثنين</td>
+                                        <td class="p-3">محاضرة: مراقبة الجودة الصناعية (مدرج 1)</td>
+                                        <td class="p-3">تطبيقات الحاسب في المعامل (معمل IT)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-black text-cyan-300">الثلاثاء</td>
+                                        <td class="p-3">محاضرة: تكنولوجيا البتروكيماويات (قاعة 4)</td>
+                                        <td class="p-3">ورشة السلامة والصحة المهنية</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-black text-cyan-300">الأربعاء</td>
+                                        <td class="p-3">معمل المعايرة والقياسات الدقيقة (معمل 3)</td>
+                                        <td class="p-3">مشروع التخرج التطبيقي</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `);
+            }
+
+            // 3. النتائج الأكاديمية
+            else if (serviceKey === 'results') {
+                openUniversalModal(`
+                    <div class="space-y-5">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <div>
+                                <h3 class="text-xl font-black text-white">بيان النتائج الأكاديمية والتشعيب</h3>
+                                <p class="text-xs text-slate-400">${stu.name} • رقم الجلوس: ${stu.id}</p>
+                            </div>
+                            <div class="text-left">
+                                <span class="text-2xl font-black text-emerald-400 block">${stu.percentage}%</span>
+                                <span class="text-xs font-extrabold text-amber-400">التقدير: ${stu.grade}</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-between">
+                            <span class="text-xs font-bold text-cyan-300">الشعبة المقيد بها (نتيجة التشعيب):</span>
+                            <span class="text-xs sm:text-sm font-black text-white">${stu.department}</span>
+                        </div>
+
+                        <div class="space-y-2">
+                            ${(stu.subjects || []).map(sub => `
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-white/10 text-xs sm:text-sm">
+                                    <span class="font-bold text-slate-200">${sub.name}</span>
+                                    <div class="flex items-center gap-3">
+                                        <span class="font-black text-amber-400">${sub.score}</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">${sub.status || 'ناجح'}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-print text-amber-400"></i>
+                                <span>طباعة بيان الدرجات</span>
+                            </button>
+                        </div>
+                    </div>
+                `);
+            }
+
+            // 4. إصدار شهادات للطلاب
+            else if (serviceKey === 'certificates') {
+                openUniversalModal(`
+                    <div class="space-y-5">
+                        <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                                <i class="fa-solid fa-certificate text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-black text-white">إصدار شهادات وكارنيهات الطلاب</h3>
+                                <p class="text-xs text-slate-400">تقديم طلب رسمي لإدارة شؤون الطلاب بالمعهد</p>
+                            </div>
+                        </div>
+
+                        <form onsubmit="submitServiceTicket(event, 'cert-type')" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">اختر المستند / الشهادة المطلوبة *</label>
+                                <select id="cert-type" class="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-indigo-400">
+                                    <option value="كارنيه المعهد للعام الدراسي 2026/2027">كارنيه المعهد للعام الدراسي 2026/2027</option>
+                                    <option value="شهادة نجاح مؤقتة معتمدة">شهادة نجاح مؤقتة معتمدة</option>
+                                    <option value="بيان درجات تفصيلي باللغة العربية">بيان درجات تفصيلي باللغة العربية</option>
+                                    <option value="بيان درجات مترجم باللغة الإنجليزية">بيان درجات مترجم باللغة الإنجليزية</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-black text-sm transition">
+                                إرسال طلب الإصدار لشؤون الطلاب
+                            </button>
+                        </form>
+                    </div>
+                `);
+            }
+
+            // 5. خدمات الدفع الإلكتروني
+            else if (serviceKey === 'payment') {
+                openUniversalModal(`
+                    <div class="space-y-5">
+                        <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                <i class="fa-solid fa-credit-card text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-black text-white">خدمات الدفع الإلكتروني للمصروفات</h3>
+                                <p class="text-xs text-slate-400">نظام التحصيل الإلكتروني الموحد • وزارة التعليم العالي</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-900 border border-white/10 space-y-3">
+                            <div class="flex justify-between text-xs sm:text-sm">
+                                <span class="text-slate-400">المصروفات الدراسية السنوية (${stu.year})</span>
+                                <span class="font-bold text-white">1,200 ج.م</span>
+                            </div>
+                            <div class="flex justify-between text-xs sm:text-sm">
+                                <span class="text-slate-400">رسوم الكارنيه والخدمات الإلكترونية</span>
+                                <span class="font-bold text-white">250 ج.م</span>
+                            </div>
+                            <div class="border-t border-white/10 pt-3 flex justify-between items-center">
+                                <span class="font-black text-white text-sm">الإجمالي المستحق</span>
+                                <span class="text-xl font-black text-amber-400">${stu.tuitionAmount || 1450} ج.م</span>
+                            </div>
+                        </div>
+
+                        ${stu.tuitionPaid ? `
+                            <div class="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-center space-y-1">
+                                <i class="fa-solid fa-circle-check text-2xl mb-1"></i>
+                                <p class="font-black text-sm">تم سداد المصروفات الدراسية بالكامل بنجاح!</p>
+                                <p class="text-xs text-slate-300">رقم إيصال السداد الإلكتروني: <strong>FWR-2026-88412</strong></p>
+                            </div>
+                        ` : `
+                            <div class="space-y-3">
+                                <label class="block text-xs font-bold text-slate-300">اختر وسيلة السداد الإلكتروني:</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button onclick="processElectronicPayment('فوري Fawry')" class="p-3.5 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                                        <i class="fa-solid fa-receipt"></i>
+                                        <span>الدفع عبر فوري</span>
+                                    </button>
+                                    <button onclick="processElectronicPayment('بطاقة بنكية Visa/Meeza')" class="p-3.5 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                                        <i class="fa-brands fa-cc-visa"></i>
+                                        <span>فيزا / ميزة</span>
+                                    </button>
+                                </div>
+                            </div>
+                        `}
+                    </div>
+                `);
+            }
+
+            // 6. الخطابات والإفادات
+            else if (serviceKey === 'letters') {
+                openUniversalModal(`
+                    <div class="space-y-5">
+                        <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-orange-500/20 text-orange-400 flex items-center justify-center">
+                                <i class="fa-solid fa-file-pen text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-black text-white">الخطابات والإفادات الرسمية</h3>
+                                <p class="text-xs text-slate-400">استخراج إفادات القيد وخطابات التجنيد واشتراك المواصلات</p>
+                            </div>
+                        </div>
+
+                        <form onsubmit="submitServiceTicket(event, 'letter-type')" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">نوع الإفادة أو الخطاب المطلوب *</label>
+                                <select id="letter-type" class="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-orange-400">
+                                    <option value="إفادة قيد موجهة لمنطقة التجنيد">إفادة قيد موجهة لمنطقة التجنيد</option>
+                                    <option value="إفادة استخراج اشتراك مترو الأنفاق / القطار">إفادة استخراج اشتراك مترو الأنفاق / القطار</option>
+                                    <option value="خطاب تدريب ميداني صيفي للشركات والمصانع">خطاب تدريب ميداني صيفي للشركات والمصانع</option>
+                                    <option value="إفادة قيد للتأمينات الاجتماعية والمعاشات">إفادة قيد للتأمينات الاجتماعية والمعاشات</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full btn-gold-glow text-slate-950 font-black py-3.5 rounded-xl text-sm">
+                                تقديم طلب الإفادة الآن
+                            </button>
+                        </form>
+                    </div>
+                `);
+            }
+
+            // 7. المكتبة الرقمية
+            else if (serviceKey === 'library') {
+                openUniversalModal(`
+                    <div class="space-y-5">
+                        <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center">
+                                <i class="fa-solid fa-book-open-reader text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-black text-white">المكتبة الرقمية للمعهد</h3>
+                                <p class="text-xs text-slate-400">المحاضرات والمذكرات والأدلة المعملية بصيغة PDF</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5 max-h-[55vh] overflow-y-auto pr-1">
+                            ${DIGITAL_LIBRARY_ITEMS.map(book => `
+                                <div class="p-4 rounded-2xl bg-slate-900 border border-white/10 flex items-center justify-between gap-3">
+                                    <div>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">${book.dept}</span>
+                                        <h4 class="text-xs sm:text-sm font-extrabold text-white mt-1">${book.title}</h4>
+                                        <span class="text-[11px] text-slate-400">${book.pages} • ${book.size}</span>
+                                    </div>
+                                    <button onclick="showToast('جاري تحميل الملف: ${book.title}', 'info')" class="px-3.5 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-xs font-bold shrink-0 flex items-center gap-1.5 transition">
+                                        <i class="fa-solid fa-download"></i>
+                                        <span>تحميل</span>
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `);
+            }
+
+            // 8. الدعم الفني والاستفسارات
+            else if (serviceKey === 'support') {
+                openUniversalModal(`
+                    <div class="space-y-5">
+                        <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-teal-500/20 text-teal-400 flex items-center justify-center">
+                                <i class="fa-solid fa-headset text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-black text-white">الدعم الفني والاستفسارات</h3>
+                                <p class="text-xs text-slate-400">تواصل مباشرة مع إدارة البوابة الرقمية وشؤون الطلاب</p>
+                            </div>
+                        </div>
+
+                        <form onsubmit="submitSupportMessage(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1">موضوع الاستفسار *</label>
+                                <input type="text" required placeholder="مثال: استفسار بخصوص تسجيل مادة أو تحديث بيانات" class="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-teal-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1">تفاصيل الرسالة *</label>
+                                <textarea rows="3" required placeholder="اكتب استفسارك بالتفصيل وسيتواصل معك فريق الدعم الفني..." class="w-full bg-slate-900 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-teal-400"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-sm transition">
+                                إرسال تذكرة الدعم الفني
+                            </button>
+                        </form>
+                    </div>
+                `);
+            }
+        }
+
+        // Student Service Actions Handlers
+        function saveStudentProfileUpdate(e) {
+            e.preventDefault();
+            const stu = getActiveStudent();
+            if (!stu) return;
+
+            stu.nationalId = document.getElementById('prof-nid').value.trim();
+            stu.phone = document.getElementById('prof-phone').value.trim();
+            stu.email = document.getElementById('prof-email').value.trim();
+            stu.address = document.getElementById('prof-address').value.trim();
+
+            syncStorage();
+            closeUniversalModal();
+            showToast('تم حفظ وتحديث بياناتك الشخصية بنجاح في قاعدة بيانات المعهد');
+        }
+
+        function submitServiceTicket(e, selectId) {
+            e.preventDefault();
+            const stu = getActiveStudent();
+            if (!stu) return;
+
+            const serviceType = document.getElementById(selectId).value;
+            const ticketId = 'REQ-' + Math.floor(1000 + Math.random() * 9000);
+
+            requestsData.unshift({
+                ticketId,
+                studentName: stu.name,
+                studentId: stu.id,
+                serviceType,
+                status: 'قيد المراجعة'
+            });
+            syncStorage();
+            renderStudentRequestsTracker(stu.id);
+            closeUniversalModal();
+            showToast(`تم تسجيل طلب (${serviceType}) برقم ${ticketId}`);
+        }
+
+        function processElectronicPayment(method) {
+            const stu = getActiveStudent();
+            if (!stu) return;
+
+            stu.tuitionPaid = true;
+            requestsData.unshift({
+                ticketId: 'PAY-' + Math.floor(1000 + Math.random() * 9000),
+                studentName: stu.name,
+                studentId: stu.id,
+                serviceType: `سداد مصروفات (${method}) - ${stu.tuitionAmount || 1450} ج.م`,
+                status: 'تم الاعتماد'
+            });
+            syncStorage();
+            renderStudentRequestsTracker(stu.id);
+            openStudentService('payment');
+            showToast(`تم السداد الإلكتروني بنجاح عبر ${method}`);
+        }
+
+        function submitSupportMessage(e) {
+            e.preventDefault();
+            closeUniversalModal();
+            showToast('تم إرسال استفسارك لفريق الدعم الفني وسيتم الرد خلال 24 ساعة');
+        }
+
+        // ==================== MODAL HELPERS ====================
+        function openUniversalModal(htmlContent) {
+            const modal = document.getElementById('universal-modal');
+            document.getElementById('universal-modal-body').innerHTML = htmlContent;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeUniversalModal() {
+            const modal = document.getElementById('universal-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==================== ADMIN AUTH & CONTROL PANEL ====================
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('admin-username').value.trim();
+            const p = document.getElementById('admin-password').value.trim();
+            if (u === 'admin' && p === '1234') {
+                isAdminLoggedIn = true;
+                sessionStorage.setItem('shubra_v2_admin_auth', 'true');
+                updateAdminPortalUI();
+                showToast('مرحباً بك في لوحة التحكم الإدارية');
+            } else {
+                showToast('بيانات الدخول غير صحيحة! استخدم admin / 1234', 'error');
+            }
+        }
+
+        function quickDemoAdminLogin() {
+            isAdminLoggedIn = true;
+            sessionStorage.setItem('shubra_v2_admin_auth', 'true');
+            updateAdminPortalUI();
+            showToast('تم الدخول التلقائي كمسؤول شؤون الطلاب');
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            sessionStorage.removeItem('shubra_v2_admin_auth');
+            updateAdminPortalUI();
+            showToast('تم تسجيل الخروج من لوحة الإدارة', 'info');
+        }
+
+        function updateAdminPortalUI() {
+            const loginBox = document.getElementById('admin-login-box');
+            const dashBox = document.getElementById('admin-dashboard-box');
+            if (isAdminLoggedIn) {
+                loginBox.classList.add('hidden');
+                dashBox.classList.remove('hidden');
+                renderAdminStudentsTable();
+                renderAdminRequestsTable();
+                renderAdminNewsList();
+            } else {
+                loginBox.classList.remove('hidden');
+                dashBox.classList.add('hidden');
+            }
+        }
+
+        function switchAdminTab(tabName) {
+            ['students', 'requests', 'news'].forEach(t => {
+                document.getElementById(`admin-tab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-btn-${t}`);
+                btn.classList.remove('bg-amber-500', 'text-slate-950', 'font-extrabold');
+                btn.classList.add('bg-white/5', 'text-slate-300', 'font-bold');
+            });
+            document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+            const active = document.getElementById(`tab-btn-${tabName}`);
+            active.classList.remove('bg-white/5', 'text-slate-300', 'font-bold');
+            active.classList.add('bg-amber-500', 'text-slate-950', 'font-extrabold');
+        }
+
+        function saveStudentRecord(e) {
+            e.preventDefault();
+            const id = document.getElementById('adm-stu-id').value.trim();
+            const name = document.getElementById('adm-stu-name').value.trim();
+            const year = document.getElementById('adm-stu-year').value;
+            const department = document.getElementById('adm-stu-dept').value;
+            const percentage = parseFloat(document.getElementById('adm-stu-percent').value);
+            const grade = document.getElementById('adm-stu-grade').value;
+
+            const idx = studentsData.findIndex(s => s.id === id);
+            const record = {
+                id,
+                nationalId: idx > -1 ? studentsData[idx].nationalId : '3050101010' + id,
+                name,
+                year,
+                department,
+                phone: idx > -1 ? studentsData[idx].phone : '0100000' + id,
+                email: idx > -1 ? studentsData[idx].email : `student${id}@shubra-tech.edu.eg`,
+                address: idx > -1 ? studentsData[idx].address : 'شبرا - القاهرة',
+                photoVerified: true,
+                percentage,
+                grade,
+                tuitionPaid: idx > -1 ? studentsData[idx].tuitionPaid : false,
+                tuitionAmount: 1450,
+                subjects: [
+                    { name: "المقررات التخصصية للشعبة", score: `${percentage} / 100`, status: "ناجح" },
+                    { name: "التطبيقات المعملية والورش", score: `${Math.min(100, Math.round(percentage + 2))} / 100`, status: "ناجح" },
+                    { name: "العلوم الهندسية والتكنولوجية", score: `${Math.max(50, Math.round(percentage - 2))} / 100`, status: "ناجح" }
+                ]
+            };
+
+            if (idx > -1) {
+                studentsData[idx] = record;
+                showToast(`تم تحديث بيانات الطالب (${name})`);
+            } else {
+                studentsData.unshift(record);
+                showToast(`تم إضافة الطالب (${name}) واعتماد نتيجته`);
+            }
+            syncStorage();
+            renderAdminStudentsTable();
+            e.target.reset();
+        }
+
+        function deleteStudentRecord(id) {
+            studentsData = studentsData.filter(s => s.id !== id);
+            syncStorage();
+            renderAdminStudentsTable();
+            showToast('تم حذف سجل الطالب', 'info');
+        }
+
+        function renderAdminStudentsTable(filter = '') {
+            const tbody = document.getElementById('admin-students-table');
+            const list = studentsData.filter(s => s.name.includes(filter) || s.id.includes(filter));
+            tbody.innerHTML = list.map(s => `
+                <tr class="hover:bg-white/5 transition">
+                    <td class="py-3 px-2 font-bold text-amber-400">${s.id}</td>
+                    <td class="py-3 px-2 font-bold text-white">${s.name}</td>
+                    <td class="py-3 px-2 text-cyan-300">${s.department}</td>
+                    <td class="py-3 px-2">
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-xs">${s.percentage}% (${s.grade})</span>
+                    </td>
+                    <td class="py-3 px-2">
+                        <button onclick="deleteStudentRecord('${s.id}')" class="text-rose-400 hover:text-rose-300 px-2 py-1 rounded bg-rose-500/10 text-xs">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateRequestStatus(ticketId, newStatus) {
+            const req = requestsData.find(r => r.ticketId === ticketId);
+            if (req) {
+                req.status = newStatus;
+                syncStorage();
+                renderAdminRequestsTable();
+                showToast(`تم تحديث حالة الطلب ${ticketId} إلى: ${newStatus}`);
+            }
+        }
+
+        function renderAdminRequestsTable() {
+            const tbody = document.getElementById('admin-requests-table');
+            const pendingCount = requestsData.filter(r => r.status === 'قيد المراجعة').length;
+            document.getElementById('pending-requests-badge').textContent = pendingCount;
+
+            tbody.innerHTML = requestsData.map(r => {
+                const badge = r.status === 'تم الاعتماد'
+                    ? 'bg-emerald-500/20 text-emerald-300'
+                    : r.status === 'مرفوض'
+                        ? 'bg-rose-500/20 text-rose-300'
+                        : 'bg-amber-500/20 text-amber-300';
+                return `
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="py-3 px-3 font-bold text-cyan-400">${r.ticketId}</td>
+                        <td class="py-3 px-3 font-bold text-white">${r.studentName}</td>
+                        <td class="py-3 px-3 text-slate-300">${r.studentId}</td>
+                        <td class="py-3 px-3 text-slate-200">${r.serviceType}</td>
+                        <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${badge}">${r.status}</span></td>
+                        <td class="py-3 px-3 flex items-center gap-2">
+                            <button onclick="updateRequestStatus('${r.ticketId}', 'تم الاعتماد')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold">اعتماد</button>
+                            <button onclick="updateRequestStatus('${r.ticketId}', 'مرفوض')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold">رفض</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function publishNewAnnouncement(e) {
+            e.preventDefault();
+            const institute = document.getElementById('adm-news-institute').value;
+            const tag = document.getElementById('adm-news-tag').value.trim();
+            const summary = document.getElementById('adm-news-body').value.trim();
+
+            newsData.unshift({
+                id: Date.now(),
+                institute,
+                tag,
+                date: "نُشر الآن",
+                summary,
+                details: summary
+            });
+            syncStorage();
+            renderAdminNewsList();
+            renderNewsGrid();
+            showToast('تم نشر الخبر في البوابة الرئيسية');
+            e.target.reset();
+        }
+
+        function deleteNewsItem(id) {
+            newsData = newsData.filter(n => n.id !== id);
+            syncStorage();
+            renderAdminNewsList();
+            renderNewsGrid();
+            showToast('تم حذف الإعلان', 'info');
+        }
+
+        function renderAdminNewsList() {
+            document.getElementById('admin-news-list').innerHTML = newsData.map(n => `
+                <div class="p-4 rounded-2xl bg-slate-900/90 border border-white/10 flex items-start justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold text-amber-400">${n.institute}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">${n.tag}</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${n.summary}</p>
+                    </div>
+                    <button onclick="deleteNewsItem(${n.id})" class="text-rose-400 hover:text-rose-300 p-2 rounded-lg bg-rose-500/10 shrink-0">
+                        <i class="fa-solid fa-trash text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function resetDemoData() {
+            studentsData = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+            newsData = JSON.parse(JSON.stringify(DEFAULT_NEWS));
+            requestsData = JSON.parse(JSON.stringify(DEFAULT_REQUESTS));
+            syncStorage();
+            updateAdminPortalUI();
+            renderNewsGrid();
+            showToast('تمت استعادة البيانات الافتراضية للمنصة', 'info');
+        }
+
+        // ==================== INIT ON PAGE LOAD ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNewsGrid();
+            updateStudentPortalUI();
+            updateAdminPortalUI();
+        });
+    </script>
+</body>
+</html>
